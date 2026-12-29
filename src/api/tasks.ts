@@ -71,11 +71,13 @@ export const updateTask = async ({
     status: row.status,
     sex: row.sex ?? '',
     birthdate: row.birthdate ?? '',
-    userId: row.user_id
+    userId: row.user_id,
   };
 };
 
-export const createTask = async (data: Omit<Task, 'id' | 'userId'>): Promise<Task> => {
+export const createTask = async (
+  data: Omit<Task, 'id' | 'userId'>
+): Promise<Task> => {
   const { data: user, error: userError } = await supabase.auth.getUser();
   if (userError) {
     throw userError;
@@ -92,7 +94,7 @@ export const createTask = async (data: Omit<Task, 'id' | 'userId'>): Promise<Tas
       birthdate: data.birthdate || null,
       sex: data.sex || null,
       address: data.address || null,
-      user_id: user.user.id
+      user_id: user.user.id,
     })
     .select()
     .single();
@@ -106,6 +108,6 @@ export const createTask = async (data: Omit<Task, 'id' | 'userId'>): Promise<Tas
     status: row.status,
     sex: row.sex ?? '',
     birthdate: row.birthdate ?? '',
-    userId: row.user_id
+    userId: row.user_id,
   };
 };

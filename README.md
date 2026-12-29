@@ -36,7 +36,7 @@ A responsive task management application built with React and TypeScript. It pro
 1. Clone repository
 2. cd tasks-manager-shadcn
 3. npm install
-4. Create a supabase database 
-5. Create a .env.local file in the project root and add your Supabase credentials. 
-6. Configure the Supabase database using the SQL schema and access policies required by the application. 
+4. Create a supabase database
+5. Create a .env.local file in the project root and add your Supabase credentials.
+6. Configure the Supabase database using the SQL schema and access policies required by the application.
 7. npm run dev
