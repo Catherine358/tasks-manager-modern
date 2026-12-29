@@ -1,6 +1,6 @@
-# Task Queue Dashboard - React + TypeScript + Vite
+# Task Queue Dashboard - React + TypeScript + Vite + Supabase
 
-A responsive task management application built with React and TypeScript. It provides task filtering, status management, form validation, and persistent data storage, with a focus on accessible UI components and keyboard navigation.
+A responsive task management application built with React and TypeScript. The application allows users to manage tasks, filter them by status, and view task statistics. It includes user authentication, protected routes, and database-level access control using Supabase Row Level Security (RLS).
 
 ## Features
 
@@ -16,6 +16,16 @@ A responsive task management application built with React and TypeScript. It pro
 - Data fetching & caching with React Query
 - Works on desktop and mobile devices
 - Keyboard navigation support
+
+## Authentication & Authorization
+- User registration and login with Supabase Auth. 
+- Persistent authentication sessions. 
+- Logout functionality. 
+- Protected routes for authenticated users.
+- Redirect users to their originally requested page after login. 
+- User-specific task ownership. 
+- Row Level Security (RLS) policies to restrict access to tasks. 
+- Shared tasks without an owner can be viewed by authenticated users.
 
 ## Tech Stack
 
