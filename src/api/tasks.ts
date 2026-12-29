@@ -8,6 +8,7 @@ export interface Task {
   birthdate: string;
   sex: string;
   address: string;
+  userId: string | null;
 }
 
 type TaskRow = {
@@ -18,6 +19,7 @@ type TaskRow = {
   birthdate: string | null;
   sex: string | null;
   address: string | null;
+  user_id: string | null;
 };
 
 export const getTasks = async (): Promise<Task[]> => {
@@ -31,6 +33,7 @@ export const getTasks = async (): Promise<Task[]> => {
     birthdate: row.birthdate ?? '',
     sex: row.sex ?? '',
     address: row.address ?? '',
+    userId: row.user_id,
   }));
 };
 
@@ -68,10 +71,18 @@ export const updateTask = async ({
     status: row.status,
     sex: row.sex ?? '',
     birthdate: row.birthdate ?? '',
+    userId: row.user_id
   };
 };
 
-export const createTask = async (data: Omit<Task, 'id'>): Promise<Task> => {
+export const createTask = async (data: Omit<Task, 'id' | 'userId'>): Promise<Task> => {
+  const { data: user, error: userError } = await supabase.auth.getUser();
+  if (userError) {
+    throw userError;
+  }
+  if (!user.user) {
+    throw new Error('You must be logged in to create task.');
+  }
   const { data: row, error } = await supabase
     .from('tasks')
     .insert({
@@ -81,6 +92,7 @@ export const createTask = async (data: Omit<Task, 'id'>): Promise<Task> => {
       birthdate: data.birthdate || null,
       sex: data.sex || null,
       address: data.address || null,
+      user_id: user.user.id
     })
     .select()
     .single();
@@ -94,5 +106,6 @@ export const createTask = async (data: Omit<Task, 'id'>): Promise<Task> => {
     status: row.status,
     sex: row.sex ?? '',
     birthdate: row.birthdate ?? '',
+    userId: row.user_id
   };
 };

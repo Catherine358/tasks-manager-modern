@@ -10,6 +10,8 @@ import { Button } from '@/components/ui/button.tsx';
 import CreateTaskDialog from '@/components/CreateTaskDialog.tsx';
 import { useAtom } from 'jotai';
 import { activeFilterAtom } from '@/atoms/taskFilters.ts';
+import {useCurrentUser} from "@/hooks/useCurrentUser.ts";
+import {useSignOut} from "@/hooks/useSignOut.ts";
 
 export default function TaskQueue() {
   const { data: tasks = [] } = useQuery({
@@ -17,6 +19,8 @@ export default function TaskQueue() {
     queryFn: getTasks,
   });
   const navigate = useNavigate();
+
+  const { data: user } = useCurrentUser();
 
   const [activeFilter] = useAtom(activeFilterAtom);
 
@@ -31,9 +35,15 @@ export default function TaskQueue() {
       ? tasks
       : tasks.filter((task) => task.status === activeFilter);
 
+  const signOutMutation = useSignOut();
+
   return (
     <main className="p-6 flex flex-col gap-6">
       <h1 className="text-2xl font-semibold">Task Queue</h1>
+        <p>{user ? user.email : 'not logged in'}</p>
+        <section className="flex justify-start">
+            <Button variant="outline" onClick={() => signOutMutation.mutate()}>Logout</Button>
+        </section>
       <section className="flex justify-center gap-4 flex-wrap">
         <TaskCounter tasks={tasks} />
         <WeatherWidget />
